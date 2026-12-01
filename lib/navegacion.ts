@@ -4,7 +4,7 @@ export const SITIO = {
   // Dominio propio desde el 28 oct 2026 (casiopea360.es redirige a www).
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.casiopea360.es",
   descripcion:
-    "Crece en digital sin ir de proveedor en proveedor: web en días, SEO, anuncios, redes, CRM e IA con un solo equipo. Una cuota fija para cualquier empresa.",
+    "Crece en digital sin ir de proveedor en proveedor: web en días, SEO, anuncios, redes, CRM e IA con un solo equipo. Un precio a medida de tu proyecto.",
   // Abierta a Google desde el 10 nov 2026 (cas·v250).
   indexable: true,
 };

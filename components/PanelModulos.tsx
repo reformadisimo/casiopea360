@@ -291,7 +291,7 @@ const EXPLICA: Record<string, [string, string, string]> = {
   pregunta: ["Un cuadro donde preguntas con tus palabras y el panel te contesta con tus datos.", "Lo preparamos para que solo use lo que ves en tu panel y diga cuando no lo sabe.", "Preguntar, si quieres. Cada pregunta tiene un coste pequeño que va aparte de la cuota."],
   avisos: ["Mensajes automáticos al móvil para que tus clientes no se olviden de la cita y sepan al momento que les has recibido. Por WhatsApp y, si lo prefieres, por SMS.", "Lo montamos y funciona solo. Incluido en tu cuota: solo pagas los mensajes, directamente al proveedor.", "Nada hasta que lo actives. Te lo recomendamos si en tu negocio hay citas."],
   peticiones: ["Todo lo que nos pides, con fecha de entrega y estado.", "Respondemos el mismo día y entregamos en 48 horas como máximo.", "Pedir lo que necesites y aprobar."],
-  gastos: ["Lo que pagas: la cuota fija, los anuncios y los extras.", "Sin comisión sobre lo que inviertes en anuncios.", "Nada."],
+  gastos: ["Lo que pagas: la cuota, los anuncios y los extras.", "Sin comisión sobre lo que inviertes en anuncios.", "Nada."],
   medicion: ["Cómo contamos visitas, llamadas y contactos, explicado fácil.", "Lo instalamos y lo revisamos, todo a tu nombre.", "Nada."],
   trabajo: ["El registro de todo lo que hacemos, con su fecha y su porqué.", "Lo apuntamos todo, sin cajas negras.", "Mirarlo cuando quieras."],
   informes: ["Aquí no hay informes que esperar: este panel es el informe, al día.", "Lo actualizamos solos, cada día.", "Nada. Tus facturas, aquí."],

@@ -34,8 +34,8 @@ export default function TodosLosServicios() {
             ))}
           </nav>
           <p className="mt-5 max-w-3xl text-gris">
-            Todo esto va dentro de una cuota fija, sin permanencia. Aparte quedan solo lo que pagas tú directamente (anuncios en Google y Meta, grabación con equipo profesional y medios).{" "}
-            <Link href="/servicios#precio" className="font-bold text-tinta underline underline-offset-4">Mira qué incluye y cuánto pagarías por separado</Link>.
+            Todo esto va dentro de un solo precio, calculado para tu proyecto y sin permanencia. Aparte quedan solo lo que pagas tú directamente (anuncios en Google y Meta, grabación con equipo profesional y medios).{" "}
+            <Link href="/servicios#precio" className="font-bold text-tinta underline underline-offset-4">Mira cómo calculamos tu precio</Link>.
           </p>
         </div>
       </section>

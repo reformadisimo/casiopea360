@@ -183,7 +183,7 @@ export const PAGINAS_SERVICIO: PaginaServicio[] = [
     preguntas: [
       {
         p: "¿Cobráis un porcentaje de la inversión?",
-        r: "No. Es lo habitual en muchas agencias, entre un 10 y un 20 %, pero nosotros cobramos una cuota fija. Lo que inviertes va entero a tus anuncios.",
+        r: "No. Es lo habitual en muchas agencias, entre un 10 y un 20 %, pero nosotros no cobramos comisión. Lo que inviertes va entero a tus anuncios.",
       },
       {
         p: "¿Quién paga a Google y a Meta?",

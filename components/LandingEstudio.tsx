@@ -34,7 +34,7 @@ const INCLUYE: [string, string][] = [
   ["Ve cómo podrían ser tus anuncios", "Ejemplos, también locales."],
   ["Sigue a cada contacto", "Correo a correo, hasta que es cliente."],
   ["Ten claro por dónde empezar", "Qué cambiaríamos primero, en orden."],
-  ["Conoce el coste", "La cuota fija frente al coste por separado."],
+  ["Conoce el coste", "Un precio a tu medida frente al coste por separado."],
 ];
 const ADEMAS: string[] = [
   "Tu CRM y tu panel de ejemplo",
@@ -296,8 +296,8 @@ export function SeccionIncluye() {
           </div>
           <Link href="#solicitud" className={`${BOTON} mt-6 w-full py-4 text-lg`}>Quiero mi estudio gratuito</Link>
           <p className="mt-4 text-center text-sm text-tinta/70">
-            Una cuota fija, la misma para cualquier tamaño:{" "}
-            <Link href="#ahorro" className="font-bold text-noche-3 underline underline-offset-4">mira qué incluye y cuánto pagarías por separado</Link>.{" "}
+            Un precio a tu medida, calculado en tu estudio:{" "}
+            <Link href="#incluye" className="font-bold text-noche-3 underline underline-offset-4">mira todo lo que incluye</Link>.{" "}
             Y mira{" "}
             <Link href="#ejemplos" className="font-bold text-noche-3 underline underline-offset-4">lo que ya hemos hecho</Link>.
           </p>
@@ -402,11 +402,11 @@ export function SeccionDolores() {
 }
 
 const VENTAJAS: [string, string][] = [
-  ["Todo en un solo equipo", "Web, SEO y que te encuentren en Google y en las IA, anuncios, redes, CRM y asistente. Una sola cuota."],
+  ["Todo en un solo equipo", "Web, SEO y que te encuentren en Google y en las IA, anuncios, redes, CRM y asistente. Una sola factura."],
   ["Una persona, tu encargado", "Te asignamos un encargado de proyecto. Solo te escribe él o ella. Detrás hay un equipo de años de experiencia."],
   ["Cuentas a tu nombre", "Web, anuncios y contactos son tuyos. Nos invitas y nos quitas con un clic. Nunca te pedimos contraseñas."],
   ["Anuncios sin comisión", "Pagas a Google y a Meta directamente. Nosotros no cobramos un porcentaje de tu inversión."],
-  ["Cuota única, sin permanencia", "1.800 € + IVA al mes, la misma para cualquier tamaño. Si te vas, te llevas copia completa de todo."],
+  ["Sin permanencia", "Un precio a tu medida, que te damos en el estudio. Si te vas, te llevas copia completa de todo."],
   ["Experiencia de empresarios", "Hemos llevado empresas propias. Miramos tu negocio, no solo el anuncio, y te damos nuestro punto de vista."],
   ["Ves lo que pasa", "Un panel en llano con las cifras de verdad. Si falta un dato, un guion; nunca un cero inventado."],
   ["Anuncios que informan", "Enseñamos trabajo y resolvemos dudas. Sin gritos, sin miedo y sin cifras mágicas."],

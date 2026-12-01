@@ -306,7 +306,7 @@ export const ANUNCIOS: TerminoGlosario[] = [
     def: [
       "Con este modelo, lo habitual en el sector es cobrar entre un 10 y un 20 % de tu gasto publicitario.",
       "Así, cuanto más gastas, más se cobra por gestionarlo, aunque a ti no te salga rentable.",
-      "En Casiopea cobramos una cuota fija y clara. Lo explicamos con detalle en nuestro artículo sobre este tema.",
+      "En Casiopea el precio es claro y sin comisiones. Lo explicamos con detalle en nuestro artículo sobre este tema.",
     ],
     ejemplo: "Si inviertes 5 000 euros al mes con una comisión del 15 %, pagas 750 euros de gestión aunque la campaña no traiga clientes.",
     rel: ["roas", "cpa", "google-ads"],

@@ -25,7 +25,7 @@ export const COMPROMISOS: { icono: string; titulo: string; corto: string; puntos
     corto: "En tu cuenta, con tu tarjeta. Sin comisión sobre la inversión.",
     puntos: [
       "Lo pagas tú, con tu tarjeta, en tu propia cuenta.",
-      "Cero comisión sobre esa inversión: solo la cuota fija.",
+      "Cero comisión sobre esa inversión: solo tu precio, sin extras.",
     ],
   },
   {

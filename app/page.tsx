@@ -46,14 +46,14 @@ export default function Inicio() {
             <p className="mt-6 max-w-xl text-lg font-extrabold text-estrella sm:text-xl">Si tu negocio es bueno y no te conocen, tiene arreglo: te damos visibilidad.</p>
             <p className="mt-2 max-w-xl text-lg font-extrabold text-white sm:text-xl">Crece en digital sin ir de proveedor en proveedor.</p>
             <p className="mt-2 max-w-xl text-lg text-white/85 sm:text-xl">
-              Web, Google, anuncios, redes, CRM e IA: <b className="text-white">un solo contacto y una cuota fija.</b> Cada día sabes qué hemos hecho.
+              Web, Google, anuncios, redes, CRM e IA: <b className="text-white">un solo contacto y un precio a tu medida.</b> Cada día sabes qué hemos hecho.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a href="#solicitud" className={BOTON}>Solicita tu estudio gratuito</a>
             </div>
             <VerEjemplo className="mt-6" />
             <ul className="mt-8 grid grid-cols-2 gap-2 text-[0.8rem] font-bold sm:flex sm:flex-wrap sm:text-sm">
-              {([["trofeo", "+22 años en marketing digital"], ["rayo", "Tu web en días, no en meses"], ["euro", "La misma cuota para todos"], ["escudo", "Sin comisiones"]] as [string, string][]).map(([ic, t], k) => (
+              {([["trofeo", "+22 años en marketing digital"], ["rayo", "Tu web en días, no en meses"], ["euro", "Precio a tu medida"], ["escudo", "Sin comisiones"]] as [string, string][]).map(([ic, t], k) => (
                 <li key={t} className="flex min-h-9 items-center gap-2 rounded-full bg-white/10 py-1 pl-1.5 pr-3 leading-tight text-white ring-1 ring-white/15 backdrop-blur sm:pr-3.5">
                   <ChipIcono icono={ic} i={k} tam="h-7 w-7" className="[&>svg]:h-4 [&>svg]:w-4" />
                   {t}

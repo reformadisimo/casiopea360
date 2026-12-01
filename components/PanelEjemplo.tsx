@@ -708,10 +708,10 @@ export default function PanelEjemplo() {
                   ))}
                 </ul>
               </Caja>
-              <Caja titulo="Qué va incluido y qué va aparte" fuente="Así de claro" ayuda="Pagas una cuota fija al mes que lo incluye todo. Lo único que va aparte es lo que pagas directamente a otros: lo que inviertes en anuncios, el vídeo profesional, el espacio en radio o prensa y, si quieres, una nota de prensa o un artículo en un medio.">
+              <Caja titulo="Qué va incluido y qué va aparte" fuente="Así de claro" ayuda="Pagas una cuota al mes que lo incluye todo. Lo único que va aparte es lo que pagas directamente a otros: lo que inviertes en anuncios, el vídeo profesional, el espacio en radio o prensa y, si quieres, una nota de prensa o un artículo en un medio.">
                 <div className="grid gap-4 lg:grid-cols-2">
                   <div className="rounded-2xl bg-emerald-50 p-5">
-                    <p className="font-extrabold text-emerald-800">Incluido en tu cuota fija</p>
+                    <p className="font-extrabold text-emerald-800">Incluido en tu cuota</p>
                     <ul className="mt-3 space-y-2 text-sm">
                       {["Tu web, regalada, y todos los cambios en 48 horas", "SEO completo en Google y Bing: técnico, contenidos, fichas de mapa y visibilidad en las IA", "Gestión de anuncios en Google, Bing, Instagram, Facebook y TikTok, sin comisión", "Redes sociales, diseño y montaje de vídeos con tu material", "Correos y WhatsApp automáticos, asistente con IA",
                         "Conexión con tu CRM, o un CRM a medida si no tienes", "Dominio, servidor, seguridad y copias", "Este panel, siempre al día, en lugar de informes", "Gestión de campañas de radio y prensa: guion, voces, diseño y trato con los medios", "Rediseño del logo si lo necesitas", "Reservas online, reseñas, landings sin límite, encuestas y programa de recomendación", "Presupuestos con firma, tienda online, Google Shopping, web en varios idiomas y área privada para tus clientes", "Medición de llamadas, vigilancia de la competencia, y vídeos con IA"].map((t) => (
@@ -730,7 +730,7 @@ export default function PanelEjemplo() {
                   </div>
                 </div>
               </Caja>
-                <Caja titulo="Lo que has gastado este mes" fuente="Octubre" ayuda="El desglose de lo que te ha costado el marketing este mes. La cuota es fija; lo demás depende de lo que decidas invertir.">
+                <Caja titulo="Lo que has gastado este mes" fuente="Octubre" ayuda="El desglose de lo que te ha costado el marketing este mes. La cuota no cambia; lo demás depende de lo que decidas invertir.">
                   <ul className="divide-y divide-linea text-sm">
                     <li className="flex justify-between py-2"><span>Cuota mensual (todo incluido)</span><b>La que acordemos</b></li>
                     <li className="flex justify-between py-2"><span>SEO, web, servidor y dominio</span><b className="text-emerald-700">0 € (incluido)</b></li>

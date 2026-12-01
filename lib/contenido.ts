@@ -308,7 +308,7 @@ const PREGUNTAS_BASE: Omit<Pregunta, "r">[] = [
   },
   {
     p: "¿Cuánto cuesta?",
-    corta: "1.800 € + IVA al mes, la misma cuota para cualquier tamaño de empresa, con todo dentro y sin permanencia.",
+    corta: "Depende de tu proyecto: lo calculamos contigo en el estudio gratuito. Con todo dentro, una sola factura y sin permanencia.",
     puntos: [
       "Web, SEO, anuncios, redes, CRM, asistente con IA, automatizaciones y cada cambio que pidas.",
       "Aparte solo va lo que pagas a otros: tu inversión en anuncios (sin comisión nuestra), la grabación profesional y los medios.",
@@ -712,7 +712,7 @@ export const PROMESAS: { t: string; d: string; pie: string }[] = [
   },
   {
     t: "A precio fijo.",
-    d: "Una sola cuota, la misma para cualquier empresa, con todo dentro. Menos que cada cosa por separado.",
+    d: "Un solo precio, calculado para tu proyecto, con todo dentro. Menos que cada cosa por separado.",
     pie: "Sin permanencia: te quedas mientras te compense y te vas con todo lo tuyo.",
   },
   {

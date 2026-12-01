@@ -142,7 +142,7 @@ export function SeccionCaos() {
             <dl className="mt-8 grid grid-cols-2 gap-3">
               {[
                 ["1", "persona de contacto"],
-                ["1", "cuota fija, todo incluido"],
+                ["1", "precio a tu medida, todo incluido"],
                 ["48 h", "como máximo, lo del día a día"],
                 ["0 %", "de comisión en tus anuncios"],
               ].map(([n, t]) => (
@@ -712,7 +712,7 @@ const COSTE_OCULTO: [string, string, string][] = [
   ["Coordinación", "Eres tú quien pasa el mensaje de uno a otro.", "Todo está conectado. No pasas nada de uno a otro."],
   ["Tu tiempo", "Semanas de tu agenda, lejos de tu negocio.", "Lo mínimo: casi todo se hace por correo."],
   ["Plazo", "Meses hasta que todo funciona a la vez.", "Días para tenerlo en marcha."],
-  ["Dinero", "Un presupuesto por cada proveedor, más lo que se pierde en el camino.", "Una cuota fija, sin comisiones."],
+  ["Dinero", "Un presupuesto por cada proveedor, más lo que se pierde en el camino.", "Un solo precio, sin comisiones."],
 ];
 /* Nuestra ventaja: el trabajo de un equipo grande, sin la estructura de uno. */
 export function SeccionVentaja() {
@@ -887,7 +887,7 @@ export function SeccionPorQueBarato() {
             <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-estrella font-titular text-2xl font-extrabold text-tinta shadow-md">=</span>
             <div>
               <p className="font-titular text-2xl font-extrabold leading-tight sm:text-3xl">Menos de lo que te costaría por separado.</p>
-              <p className="mt-1 text-white/75">Con todo dentro, a precio fijo y sin comisiones. <Link href="/servicios#costes" className="font-bold text-estrella hover:underline">Haz cuentas con lo tuyo →</Link></p>
+              <p className="mt-1 text-white/75">Con todo dentro, a un precio a tu medida y sin comisiones. <Link href="/servicios#costes" className="font-bold text-estrella hover:underline">Haz cuentas con lo tuyo →</Link></p>
             </div>
           </div>
           <p className="mt-8 max-w-2xl text-lg">
@@ -1294,7 +1294,7 @@ export function SeccionVeinteProveedores() {
             <span aria-hidden="true" className="absolute -right-3 -top-3 h-8 w-8 rounded-full bg-estrella shadow-[0_0_0_8px_rgba(255,197,61,0.25),0_0_30px_rgba(255,197,61,0.8)]" />
             <p className="text-sm font-bold text-estrella">Te facilitamos la vida.</p>
             <p className="mt-3 text-4xl font-extrabold sm:text-5xl">1 contacto.<br />1 factura.<br />Todo dentro.</p>
-            <p className="mt-5 text-lg text-white/85">Un solo contacto y, detrás, un especialista de nuestra red para cada oficio. Con plazos claros y la misma cuota.</p>
+            <p className="mt-5 text-lg text-white/85">Un solo contacto y, detrás, un especialista de nuestra red para cada oficio. Con plazos claros.</p>
             <Link href="/servicios#costes" className="mt-7 inline-flex rounded-full bg-estrella px-6 py-3 font-bold text-tinta hover:bg-estrella-2">Calcula lo que te ahorras</Link>
           </div>
         </div>

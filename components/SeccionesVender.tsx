@@ -1,5 +1,4 @@
 import Nitido from "@/components/Nitido";
-import GraficoAhorro, { type FilaAhorro } from "@/components/GraficoAhorro";
 import Link from "next/link";
 import AlEntrar from "@/components/AlEntrar";
 import { BOTON, BOTON_CLARO, ENVOLTORIO, Loseta } from "@/components/secciones";
@@ -232,7 +231,7 @@ export function SeccionPorQueContratarnos() {
     ["rayo", "Rápido", "Tu web en unos días, no en meses. Las mejoras, en horas o pocos días, sin presupuestos nuevos."],
     ["grafica", "Todos tus datos, al momento", "Un panel que se entiende a la primera y un CRM que dice de dónde viene cada cliente."],
     ["escudo", "Todo es tuyo", "Dominio, cuentas, ficha de Google y contactos, a tu nombre. No te pedimos tu facturación."],
-    ["euro", "Una cuota fija, razonable", "Sin comisiones sobre tus anuncios y con mucho dentro. Por separado cuesta bastante más."],
+    ["euro", "Un precio a tu medida", "Sin comisiones sobre tus anuncios y con mucho dentro. Por separado cuesta bastante más."],
   ];
   return (
     <section className="relative overflow-hidden bg-white py-14 sm:py-20" aria-labelledby="por-que">
@@ -459,250 +458,8 @@ export function SeccionLoQueNo() {
   );
 }
 
-/** Ahorro (18-nov-2026, Ig): lo que cuesta hoy contratarlo por separado, con las cifras de mercado que da Ig, sin IVA y como orientación.
-    Los totales se calculan aquí, no se escriben a mano. */
-const AHORRO_MES: { que: string; quien: string; min: number; max?: number }[] = [
-  { que: "SEO (posicionamiento en Google)", quien: "Agencia o consultor SEO", min: 900, max: 1200 },
-  { que: "Gestión de Google Ads (SEM)", quien: "Especialista en anuncios", min: 1500, max: 2000 },
-  { que: "Instagram y redes", quien: "Community manager", min: 600 },
-  { que: "Diseño, cambios en la web y landings", quien: "Diseñador o estudio", min: 1000 },
-];
-/** Extra que va DENTRO de la cuota pero no entra en la suma de arriba (22-nov-2026, Ig: la comparación de la web = la del anuncio, 4.000 a 4.800 € al mes). */
-const AHORRO_EXTRA: { que: string; quien: string; min: number }[] = [
-  { que: "Asesoramiento de negocio", quien: "Asesor estratégico de empresas", min: 400 },
-];
-const AHORRO_UNA_VEZ: { que: string; quien: string; min: number }[] = [
-  { que: "Una web nueva (desde)", quien: "Agencia web", min: 3000 },
-  { que: "Un CRM (desde)", quien: "Consultora o programador", min: 3000 },
-];
-const CUOTA_NUM = 1800;
-const COLORES_AHORRO = ["#1f6feb", "#e8457a", "#0f9d58", "#f59e0b", "#7c3aed", "#0ea5a4", "#64748b"];
-const NOMBRE_CORTO: Record<string, string> = { "SEO (posicionamiento en Google)": "SEO", "Gestión de Google Ads (SEM)": "Google Ads", "Instagram y redes": "Instagram y redes", "Diseño, cambios en la web y landings": "Diseño y cambios", "Una web nueva (desde)": "Web nueva", "Un CRM (desde)": "CRM", "Asesoramiento de negocio": "Asesoramiento" };
-const DESC_AHORRO: Record<string, string> = {
-  "SEO": "Que tu empresa salga en Google cuando alguien busca lo que haces: arreglar la web, contestar lo que la gente pregunta y ganar posiciones con el tiempo. Hay que mantenerlo cada mes.",
-  "Google Ads": "Los anuncios que salen arriba en Google cuando alguien busca tu servicio. Alguien tiene que montarlos, vigilarlos cada semana y quitar lo que gasta sin traer clientes. No incluye lo que gastas en anuncios, que es tuyo en ambos casos.",
-  "Instagram y redes": "Publicar, contestar y mantener vivas tus redes (LinkedIn, Facebook, Instagram y TikTok), con contenido hecho a medida de tu empresa.",
-  "Diseño y cambios": "Cambios en tu web, páginas para cada campaña (landings), banners y piezas gráficas. Cada cambio, a tiempo y sin pedir otro presupuesto.",
-  "Web nueva": "Una web nueva, rápida y pensada para traer clientes, no solo para estar. Se paga una vez; después hay que alojarla y mantenerla.",
-  "CRM": "El programa donde guardas tus contactos, ves de dónde viene cada cliente y no se te escapa ninguno, con avisos y seguimiento. Se paga una vez y alguien tiene que mantenerlo.",
-  "Asesoramiento": "Un punto de vista estratégico de empresa: estrategia de negocio, planes de marketing y de presupuestos. En fiscal, contabilidad y temas laborales te orientamos y, si te sientes perdido, te decimos a qué profesional acudir; no llevamos tu contabilidad ni tus impuestos. Nuestro equipo ha sido socio, accionista y administrador de grandes empresas, de muchos millones de facturación y de más de 100 empleados, durante muchos años y en distintos sectores. No sustituimos a tu gestor ni a tu abogado.",
-};
-const FILAS_GRAFICO: FilaAhorro[] = [
-  ...AHORRO_MES.map((f) => ({ ...f, mensual: true })),
-  ...AHORRO_UNA_VEZ.map((f) => ({ ...f, mensual: false })),
-  ...AHORRO_EXTRA.map((f) => ({ ...f, mensual: true })),
-].map((f, i) => ({ id: `f${i}`, que: NOMBRE_CORTO[f.que] ?? f.que, quien: f.quien, min: f.min, max: (f as { max?: number }).max, mensual: f.mensual, color: COLORES_AHORRO[i % COLORES_AHORRO.length], desc: DESC_AHORRO[NOMBRE_CORTO[f.que] ?? f.que] }));
-const euros = (n: number) => `${String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".")} €`;
-const rango = (a: number, b?: number) => (b ? `${euros(a)} a ${euros(b)}` : euros(a));
-
-export function SeccionAhorro({ compacta = false }: { compacta?: boolean } = {}) {
-  const mesMin = AHORRO_MES.reduce((a, f) => a + f.min, 0);
-  const mesMax = AHORRO_MES.reduce((a, f) => a + (f.max ?? f.min), 0);
-  const unaVez = AHORRO_UNA_VEZ.reduce((a, f) => a + f.min, 0);
-  const anioMin = mesMin * 12 + unaVez;
-  const anioMax = mesMax * 12 + unaVez;
-  const anioCuota = CUOTA_NUM * 12;
-  const dolor: [string, string][] = [
-    ["Cuatro o cinco proveedores", "Uno para el SEO, otro para los anuncios, otro para las redes, otro para el diseño. Cada uno con su factura y su reunión."],
-    ["Nadie mira el conjunto", "El del anuncio no sabe qué cambia el de la web, y el de las redes no sabe qué dice el del SEO. Tú haces de director de orquesta."],
-    ["Pagas por cada cambio", "Una landing nueva, un ajuste, otro presupuesto. Y la espera de cada uno."],
-  ];
-  return (
-    <section id="ahorro" className="relative scroll-mt-24 overflow-hidden bg-niebla py-16 sm:py-24" aria-labelledby="ahorro-titulo">
-      <Nebulosa variante={2} />
-      <div className={`${ENVOLTORIO} relative`}>
-        <Etiqueta icono="euro">Lo que pagas hoy</Etiqueta>
-        <h2 id="ahorro-titulo" className="mt-5 max-w-4xl text-3xl font-extrabold text-tinta sm:text-5xl">Por separado, es muchísimo dinero. <span className="tono2">Y cada uno hace solo su parte.</span></h2>
-        <p className="mt-5 max-w-3xl text-lg text-gris">
-          Lo normal: cada uno hace solo su parte. <b className="text-tinta">Nosotros llevamos todo a la vez, con un solo equipo.</b>
-        </p>
-        {compacta ? (
-          <>
-            <div className="mt-8 grid gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-stretch">
-              <div className="rounded-2xl bg-white p-4 ring-1 ring-black/5">
-                <p className="text-sm font-bold text-gris">Por separado, el primer año</p>
-                <p className="mt-1 whitespace-nowrap text-xl font-extrabold text-tinta sm:text-2xl">{rango(anioMin, anioMax)}</p>
-              </div>
-              <p aria-hidden="true" className="self-center text-center text-3xl font-extrabold text-gris">−</p>
-              <div className="rounded-2xl bg-estrella p-4 text-tinta">
-                <p className="text-sm font-bold">Con Casiopea 360, con todo dentro</p>
-                <p className="mt-1 text-xl font-extrabold sm:text-2xl">{euros(anioCuota)}</p>
-              </div>
-              <p aria-hidden="true" className="self-center text-center text-3xl font-extrabold text-gris">=</p>
-              <div className="rounded-2xl bg-noche p-4 text-white">
-                <p className="text-sm font-bold text-white/80">Te ahorras</p>
-                <p className="mt-1 whitespace-nowrap text-xl font-extrabold text-estrella sm:text-2xl">{rango(anioMin - anioCuota, anioMax - anioCuota)}</p>
-              </div>
-            </div>
-            <details className="mt-6 rounded-[1.6rem] bg-white p-4 shadow-sm ring-1 ring-black/5 sm:p-6">
-              <summary className="cursor-pointer text-lg font-extrabold text-tinta">Ver cuánto pagarías por separado, servicio a servicio</summary>
-              <div className="mt-2">
-        <ul className="mt-8 grid gap-4 md:grid-cols-3">
-          {dolor.map(([t, d], i) => (
-            <TarjetaViva key={t} icono={["sonrisa", "lupa", "euro"][i]} i={i} titulo={t} texto={d} />
-          ))}
-        </ul>
-
-        <div className="mt-10 rounded-[2rem] bg-white p-4 shadow-[0_10px_30px_-18px_rgba(14,26,61,0.35)] ring-1 ring-black/5 sm:p-8">
-          <h3 className="text-2xl font-extrabold text-tinta sm:text-3xl">Lo que pagarías hoy, servicio a servicio</h3>
-          <p className="mt-1 text-gris">Precios de mercado orientativos, sin IVA. La barra clara es lo que sube el precio entre un proveedor barato y uno caro.</p>
-
-          <p className="mt-6 text-sm font-extrabold uppercase tracking-wide text-gris">1 · Cada mes</p>
-          <ul className="mt-3 grid gap-3">
-            {AHORRO_MES.map((f, i) => (
-              <li key={f.que} className="rounded-2xl bg-niebla p-3 sm:p-4" style={{ borderLeft: `6px solid ${COLORES_AHORRO[i]}` }}>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <div>
-                    <p className="font-extrabold text-tinta">{f.que}</p>
-                    <p className="text-sm text-gris">{f.quien}</p>
-                  </div>
-                  <p className="text-right text-lg font-extrabold text-tinta sm:text-xl">{rango(f.min, f.max)} <span className="text-sm font-bold text-gris">al mes</span></p>
-                </div>
-                <div className="mt-2 flex h-2.5 overflow-hidden rounded-full bg-white" aria-hidden="true">
-                  <div style={{ width: `${(f.min / 2000) * 100}%`, background: COLORES_AHORRO[i] }} />
-                  {f.max ? <div style={{ width: `${((f.max - f.min) / 2000) * 100}%`, background: COLORES_AHORRO[i], opacity: 0.35 }} /> : null}
-                </div>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 rounded-2xl bg-noche px-4 py-3 text-white sm:px-5">
-            <p className="font-extrabold">Suma de lo que pagas cada mes</p>
-            <p className="text-xl font-extrabold text-estrella sm:text-2xl">{rango(mesMin, mesMax)} <span className="text-sm font-bold text-white/80">al mes</span></p>
-          </div>
-          <p className="mt-3 rounded-2xl bg-white px-4 py-3 text-sm text-gris ring-1 ring-black/10">
-            <b className="text-tinta">Y además, dentro de la cuota y sin sumarlo arriba:</b> asesoramiento de negocio (estrategia, planes de marketing y de presupuestos), que por separado costaría unos {euros(AHORRO_EXTRA[0].min)} al mes.
-          </p>
-
-          <p className="mt-8 text-sm font-extrabold uppercase tracking-wide text-gris">2 · Una sola vez</p>
-          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-            {AHORRO_UNA_VEZ.map((f, i) => (
-              <li key={f.que} className="rounded-2xl bg-niebla p-3 sm:p-4" style={{ borderLeft: `6px solid ${COLORES_AHORRO[AHORRO_MES.length + i]}` }}>
-                <p className="font-extrabold text-tinta">{f.que}</p>
-                <p className="text-sm text-gris">{f.quien}</p>
-                <p className="mt-1 text-lg font-extrabold text-tinta sm:text-xl">{euros(f.min)} <span className="text-sm font-bold text-gris">una vez</span></p>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 rounded-2xl bg-noche px-4 py-3 text-white sm:px-5">
-            <p className="font-extrabold">Suma de lo que pagas una vez</p>
-            <p className="text-xl font-extrabold text-estrella sm:text-2xl">{euros(unaVez)}</p>
-          </div>
-
-          <p className="mt-8 text-sm font-extrabold uppercase tracking-wide text-gris">3 · La cuenta del primer año</p>
-          <div className="mt-3 grid gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-stretch">
-            <div className="rounded-2xl bg-niebla p-4">
-              <p className="text-sm font-bold text-gris">Por separado</p>
-              <p className="mt-1 whitespace-nowrap text-xl font-extrabold text-tinta sm:text-2xl">{rango(anioMin, anioMax)}</p>
-              <p className="mt-2 text-xs text-gris">12 meses de lo de cada mes ({rango(mesMin * 12, mesMax * 12)}) más lo de una sola vez ({euros(unaVez)}).</p>
-            </div>
-            <p aria-hidden="true" className="self-center text-center text-3xl font-extrabold text-gris">−</p>
-            <div className="rounded-2xl bg-estrella p-4 text-tinta">
-              <p className="text-sm font-bold">Con Casiopea 360</p>
-              <p className="mt-1 text-xl font-extrabold sm:text-2xl">{euros(anioCuota)}</p>
-              <p className="mt-2 text-xs font-semibold">12 cuotas de {euros(CUOTA_NUM)}, con todo dentro.</p>
-            </div>
-            <p aria-hidden="true" className="self-center text-center text-3xl font-extrabold text-gris">=</p>
-            <div className="rounded-2xl bg-noche p-4 text-white">
-              <p className="text-sm font-bold text-white/80">Te ahorras</p>
-              <p className="mt-1 whitespace-nowrap text-xl font-extrabold text-estrella sm:text-2xl">{rango(anioMin - anioCuota, anioMax - anioCuota)}</p>
-              <p className="mt-2 text-xs text-white/85">Cada mes, entre {euros(mesMin - CUOTA_NUM)} y {euros(mesMax - CUOTA_NUM)} menos.</p>
-            </div>
-          </div>
-        </div>
-
-        <GraficoAhorro filas={FILAS_GRAFICO} cuota={CUOTA_NUM} />
-              </div>
-            </details>
-          </>
-        ) : (
-          <>
-        <ul className="mt-8 grid gap-4 md:grid-cols-3">
-          {dolor.map(([t, d], i) => (
-            <TarjetaViva key={t} icono={["sonrisa", "lupa", "euro"][i]} i={i} titulo={t} texto={d} />
-          ))}
-        </ul>
-
-        <div className="mt-10 rounded-[2rem] bg-white p-4 shadow-[0_10px_30px_-18px_rgba(14,26,61,0.35)] ring-1 ring-black/5 sm:p-8">
-          <h3 className="text-2xl font-extrabold text-tinta sm:text-3xl">Lo que pagarías hoy, servicio a servicio</h3>
-          <p className="mt-1 text-gris">Precios de mercado orientativos, sin IVA. La barra clara es lo que sube el precio entre un proveedor barato y uno caro.</p>
-
-          <p className="mt-6 text-sm font-extrabold uppercase tracking-wide text-gris">1 · Cada mes</p>
-          <ul className="mt-3 grid gap-3">
-            {AHORRO_MES.map((f, i) => (
-              <li key={f.que} className="rounded-2xl bg-niebla p-3 sm:p-4" style={{ borderLeft: `6px solid ${COLORES_AHORRO[i]}` }}>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <div>
-                    <p className="font-extrabold text-tinta">{f.que}</p>
-                    <p className="text-sm text-gris">{f.quien}</p>
-                  </div>
-                  <p className="text-right text-lg font-extrabold text-tinta sm:text-xl">{rango(f.min, f.max)} <span className="text-sm font-bold text-gris">al mes</span></p>
-                </div>
-                <div className="mt-2 flex h-2.5 overflow-hidden rounded-full bg-white" aria-hidden="true">
-                  <div style={{ width: `${(f.min / 2000) * 100}%`, background: COLORES_AHORRO[i] }} />
-                  {f.max ? <div style={{ width: `${((f.max - f.min) / 2000) * 100}%`, background: COLORES_AHORRO[i], opacity: 0.35 }} /> : null}
-                </div>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 rounded-2xl bg-noche px-4 py-3 text-white sm:px-5">
-            <p className="font-extrabold">Suma de lo que pagas cada mes</p>
-            <p className="text-xl font-extrabold text-estrella sm:text-2xl">{rango(mesMin, mesMax)} <span className="text-sm font-bold text-white/80">al mes</span></p>
-          </div>
-          <p className="mt-3 rounded-2xl bg-white px-4 py-3 text-sm text-gris ring-1 ring-black/10">
-            <b className="text-tinta">Y además, dentro de la cuota y sin sumarlo arriba:</b> asesoramiento de negocio (estrategia, planes de marketing y de presupuestos), que por separado costaría unos {euros(AHORRO_EXTRA[0].min)} al mes.
-          </p>
-
-          <p className="mt-8 text-sm font-extrabold uppercase tracking-wide text-gris">2 · Una sola vez</p>
-          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-            {AHORRO_UNA_VEZ.map((f, i) => (
-              <li key={f.que} className="rounded-2xl bg-niebla p-3 sm:p-4" style={{ borderLeft: `6px solid ${COLORES_AHORRO[AHORRO_MES.length + i]}` }}>
-                <p className="font-extrabold text-tinta">{f.que}</p>
-                <p className="text-sm text-gris">{f.quien}</p>
-                <p className="mt-1 text-lg font-extrabold text-tinta sm:text-xl">{euros(f.min)} <span className="text-sm font-bold text-gris">una vez</span></p>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 rounded-2xl bg-noche px-4 py-3 text-white sm:px-5">
-            <p className="font-extrabold">Suma de lo que pagas una vez</p>
-            <p className="text-xl font-extrabold text-estrella sm:text-2xl">{euros(unaVez)}</p>
-          </div>
-
-          <p className="mt-8 text-sm font-extrabold uppercase tracking-wide text-gris">3 · La cuenta del primer año</p>
-          <div className="mt-3 grid gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-stretch">
-            <div className="rounded-2xl bg-niebla p-4">
-              <p className="text-sm font-bold text-gris">Por separado</p>
-              <p className="mt-1 whitespace-nowrap text-xl font-extrabold text-tinta sm:text-2xl">{rango(anioMin, anioMax)}</p>
-              <p className="mt-2 text-xs text-gris">12 meses de lo de cada mes ({rango(mesMin * 12, mesMax * 12)}) más lo de una sola vez ({euros(unaVez)}).</p>
-            </div>
-            <p aria-hidden="true" className="self-center text-center text-3xl font-extrabold text-gris">−</p>
-            <div className="rounded-2xl bg-estrella p-4 text-tinta">
-              <p className="text-sm font-bold">Con Casiopea 360</p>
-              <p className="mt-1 text-xl font-extrabold sm:text-2xl">{euros(anioCuota)}</p>
-              <p className="mt-2 text-xs font-semibold">12 cuotas de {euros(CUOTA_NUM)}, con todo dentro.</p>
-            </div>
-            <p aria-hidden="true" className="self-center text-center text-3xl font-extrabold text-gris">=</p>
-            <div className="rounded-2xl bg-noche p-4 text-white">
-              <p className="text-sm font-bold text-white/80">Te ahorras</p>
-              <p className="mt-1 whitespace-nowrap text-xl font-extrabold text-estrella sm:text-2xl">{rango(anioMin - anioCuota, anioMax - anioCuota)}</p>
-              <p className="mt-2 text-xs text-white/85">Cada mes, entre {euros(mesMin - CUOTA_NUM)} y {euros(mesMax - CUOTA_NUM)} menos.</p>
-            </div>
-          </div>
-        </div>
-
-        <GraficoAhorro filas={FILAS_GRAFICO} cuota={CUOTA_NUM} />
-          </>
-        )}
-        <p className="mt-6 max-w-3xl text-sm text-gris">
-          Precios orientativos de mercado en España, 2026, sin IVA. No contamos tu inversión en anuncios, que es tuya en ambos casos. <Link href="/servicios#costes" className="font-bold text-tinta underline underline-offset-4">Calcúlalo con lo que necesitas tú</Link>.
-        </p>
-      </div>
-    </section>
-  );
-}
-
-/** Precio (18-nov-2026, Ig): una sola cuota, 1.800 € + IVA al mes, sin permanencia. Va con todo lo que incluye.
+/** Precio (1-dic-2026, Ig): SIN cifra. Cada proyecto tiene su precio, que se calcula en el estudio. Nada de tarifa única para todos.
     Sin garantías de resultados; la postura sobre los anuncios (IA o los propios dueños y trabajadores, sin actores) también va aquí. */
-export const PRECIO_CUOTA = "1.800 €";
 export function SeccionPrecio({ compacta = false, sinAhorro = false }: { compacta?: boolean; sinAhorro?: boolean } = {}) {
   const valor: [string, string, string][] = [
     ["grafica", "Optimizamos tus campañas cada semana", "Quitamos lo que gasta sin traer y subimos lo que funciona."],
@@ -715,17 +472,16 @@ export function SeccionPrecio({ compacta = false, sinAhorro = false }: { compact
   ];
   return (
     <>
-    {sinAhorro ? null : <SeccionAhorro compacta={compacta} />}
     <section id="precio" className="relative overflow-hidden bg-noche py-16 text-white sm:py-24" aria-labelledby="precio-titulo">
       <Nebulosa oscura variante={1} />
       <div className={`${ENVOLTORIO} relative`}>
         <Etiqueta tono="cristal" icono="euro">Lo que cuesta</Etiqueta>
-        <h2 id="precio-titulo" className="mt-5 max-w-4xl text-3xl font-extrabold sm:text-5xl">Una sola cuota. <span className="tono2">Con todo dentro.</span></h2>
+        <h2 id="precio-titulo" className="mt-5 max-w-4xl text-3xl font-extrabold sm:text-5xl">Un precio a tu medida. <span className="tono2">Con todo dentro.</span></h2>
         <div className="mt-10 grid items-start gap-6 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="rounded-[2rem] bg-estrella p-7 text-tinta sm:p-9 lg:sticky lg:top-28">
-            <p className="text-sm font-extrabold uppercase tracking-wide opacity-70">Cuota mensual</p>
-            <p className="mt-2 text-5xl font-extrabold sm:text-6xl">{PRECIO_CUOTA}<span className="text-2xl sm:text-3xl"> + IVA</span></p>
-            <p className="mt-1 text-lg font-bold">al mes, la misma para cualquier tamaño de empresa.</p>
+            <p className="text-sm font-extrabold uppercase tracking-wide opacity-70">Precio</p>
+            <p className="mt-2 text-4xl font-extrabold sm:text-5xl">A consultar</p>
+            <p className="mt-1 text-lg font-bold">Según tu proyecto. Te lo calculamos en el estudio gratuito.</p>
             <ul className="mt-6 grid gap-2.5 text-base font-semibold">
               {["Sin permanencia ni penalización", "Sin comisión sobre tus anuncios", "Un solo encargado, un solo equipo", "Tus cuentas y tus contactos, siempre tuyos"].map((x) => (
                 <li key={x} className="flex items-start gap-2"><span aria-hidden="true" className="font-extrabold">✓</span><span>{x}</span></li>

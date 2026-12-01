@@ -8,7 +8,6 @@ import { ChipIcono, iconoPorTexto } from "@/components/Vida";
 // Calculadora: marca lo que necesitas y mira lo que te costaría contratarlo por separado,
 // con cuántos proveedores, facturas y reuniones. Sin dar nuestra cifra.
 const eur = (n: number) => `${String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".")} €`;
-const UMBRAL = 1800; // por encima de esto ya pagas más que con nosotros por todo (no se muestra la cifra)
 
 function Interruptor({ activo }: { activo: boolean }) {
   return (
@@ -137,9 +136,6 @@ export default function CostesPorTamano() {
               {r.unaVez > 0 ? <>Más {eur(r.unaVez)} de una sola vez. </> : null}
               El primer año, unos <b className="text-tinta">{eur(Math.round((r.mes * 12 + r.unaVez) / 1000) * 1000)}</b>.
             </p>
-            {r.mes > UMBRAL && (
-              <p className="aparece mt-4 rounded-2xl bg-emerald-600 px-4 py-3 font-extrabold text-white">Ya pagarías más que con nosotros por todo.{r.sel.length < FILAS.length / 2 ? " Y aún no has marcado ni la mitad." : " Con nosotros, todo esto va dentro."}</p>
-            )}
             <div className="mt-5 grid grid-cols-2 gap-3 text-center">
               {[
                 [r.proveedores, "proveedores que coordinar"],
@@ -166,7 +162,7 @@ export default function CostesPorTamano() {
                 </div>
               ))}
             </div>
-            <p className="mt-5 text-2xl font-extrabold">Una sola cuota: 1.800 € al mes + IVA. La misma para cualquier tamaño.</p>
+            <p className="mt-5 text-2xl font-extrabold">Un solo precio, a tu medida. Te lo calculamos en el estudio gratuito.</p>
             <p className="mt-2 text-white/85">Con todo lo que marques, y lo que no, dentro. La web y, si lo quieres, el CRM, ya hechos. ¿Otra landing, otra calculadora? Dentro del alcance que acordemos.</p>
             <a href="/estudio-gratuito" className="mt-5 inline-flex rounded-full bg-estrella px-6 py-3 font-bold text-tinta hover:bg-estrella-2">Quiero mi estudio gratuito</a>
             <p className="mt-4 text-sm text-white/70">
@@ -182,7 +178,7 @@ export default function CostesPorTamano() {
           <p className="mt-2 text-3xl font-extrabold sm:text-4xl">
             En tus seis primeros meses ya tienes lo que por separado valdría {eur(Math.round((r.unaVez + r.mes * 6) / 1000) * 1000)}.
           </p>
-          <p className="mt-3 text-lg">Y tu web, en unos días (normalmente menos de una semana), no en los tres, cuatro o cinco meses de una agencia. Nosotros solo vendemos una cuota.</p>
+          <p className="mt-3 text-lg">Y tu web, en unos días (normalmente menos de una semana), no en los tres, cuatro o cinco meses de una agencia. Nosotros te damos un solo precio.</p>
         </div>
         <div className="rounded-2xl bg-white/60 p-5">
           <p className="text-sm font-extrabold">Lo que tardan en hacerte la web</p>

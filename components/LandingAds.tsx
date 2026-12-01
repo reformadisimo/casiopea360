@@ -7,7 +7,6 @@ import VideoFondo from "@/components/VideoFondo";
 import VideoPulsar from "@/components/VideoPulsar";
 import TestYa from "@/components/TestYa";
 import { ENVOLTORIO } from "@/components/secciones";
-import { PRECIO_CUOTA } from "@/components/SeccionesVender";
 import { PreguntaViva } from "@/components/Vida";
 
 /* Landing corta para los anuncios de búsqueda (22-nov-2026): el dolor arriba, el test en la portada
@@ -36,7 +35,7 @@ export const FAQ_ADS: { p: string; r: string }[] = [
   { p: "¿Me vais a llamar para venderme algo?", r: "Ni una llamada. Trabajamos por escrito y a tu ritmo; si quieres hablar, escríbenos tú." },
   { p: "¿Cuánto tarda?", r: "Te escribimos en 48 horas laborables para decirte si podemos ayudarte. Si es que sí, tu estudio llega en menos de una semana." },
   { p: "¿Qué tengo que daros?", r: "Casi nada: lo que contestes en el test. Lo demás lo miramos nosotros desde fuera: tu web, tu ficha de Google, tus anuncios y tu competencia." },
-  { p: "¿Hay permanencia?", r: "Ninguna. Una cuota fija al mes y te vas cuando quieras, con tus cuentas, tu web y tus contactos." },
+  { p: "¿Hay permanencia?", r: "Ninguna. Te vas cuando quieras, con tus cuentas, tu web y tus contactos." },
 ];
 
 const GARANTIAS = ["Sin compromiso", "Sin llamadas comerciales", "Sin pedirte accesos"];
@@ -193,16 +192,16 @@ export function PrecioAds() {
     <section className="bg-noche py-10 text-white sm:py-16" aria-labelledby="precio-ads">
       <div className={`${ENVOLTORIO} grid items-center gap-6 lg:grid-cols-[1fr_auto] lg:gap-12`}>
         <div>
-          <h2 id="precio-ads" className="text-3xl font-extrabold sm:text-4xl">Y si seguimos, <span className="text-estrella">una sola cuota.</span></h2>
+          <h2 id="precio-ads" className="text-3xl font-extrabold sm:text-4xl">Y si seguimos, <span className="text-estrella">un precio a tu medida.</span></h2>
           <p className="mt-3 max-w-2xl text-lg text-white/85">
-            Web, SEO, anuncios, redes y CRM por <b className="text-white">{PRECIO_CUOTA} + IVA al mes</b>. Por separado, a precios de mercado, de 4.000 a 4.800 €.
+            Web, SEO, anuncios, redes y CRM en un solo equipo y <b className="text-white">con un precio calculado para tu proyecto</b>, que te damos en el estudio. Por separado, cuesta bastante más.
           </p>
           <ul className="mt-4 flex flex-wrap gap-2 text-sm font-bold">
             {["Sin permanencia", "Sin comisión sobre tus anuncios", "Tus cuentas, a tu nombre"].map((t) => (
               <li key={t} className="rounded-full bg-white/10 px-3.5 py-1.5 ring-1 ring-white/20">{t}</li>
             ))}
           </ul>
-          <p className="mt-3 text-xs text-white/60">Orientativo y sin IVA. La inversión en anuncios va aparte y la pagas tú directamente a Google o Meta. <Link href="/servicios#ahorro" className="font-bold text-white underline underline-offset-4">Ver el desglose, servicio a servicio</Link>.</p>
+          <p className="mt-3 text-xs text-white/60">La inversión en anuncios va aparte y la pagas tú directamente a Google o Meta. <Link href="/servicios#incluido" className="font-bold text-white underline underline-offset-4">Ver todo lo que incluye</Link>.</p>
         </div>
         <Link href="#solicitud" className={BOTON}>Quiero mi estudio gratuito</Link>
       </div>

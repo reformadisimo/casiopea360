@@ -97,7 +97,7 @@ export default async function PaginaCaso({ params }: { params: Promise<{ slug: s
             </div>
           </div>
           <div>
-            <Etiqueta icono="regalo" i={1}>Con la misma cuota</Etiqueta>
+            <Etiqueta icono="regalo" i={1}>Dentro de tu proyecto</Etiqueta>
             <h2 className="mt-5 text-4xl font-extrabold sm:text-5xl">Lo que hicimos.</h2>
             <ListaViva items={c.hicimos} className="mt-6 [&>li]:bg-white [&>li]:text-[1.05rem] [&>li]:shadow-sm [&>li]:ring-1 [&>li]:ring-linea" />
             {servicios.length > 0 && (

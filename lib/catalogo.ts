@@ -1,6 +1,6 @@
 // Lista completa de lo que hace Casiopea 360. UN solo sitio: la página /todos-los-servicios sale de aquí.
 // Para añadir un servicio, se añade una línea en el grupo que toque. Sin precios ni garantías en estos textos:
-// lo que depende de terceros (Google, Meta) se dice como es. El precio está en /servicios#precio.
+// lo que depende de terceros (Google, Meta) se dice como es. El precio se calcula para cada proyecto (/servicios#precio).
 
 export type ServicioCatalogo = {
   t: string; // nombre corto

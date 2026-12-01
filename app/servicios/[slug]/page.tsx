@@ -229,13 +229,13 @@ export default async function PaginaDeServicio({ params }: { params: Promise<{ s
       {/* Preguntas */}
       <SeccionPreguntas propias={p.preguntas} fondo="bg-white" />
 
-      {/* Todo lo demás, en la misma cuota */}
+      {/* Todo lo demás, incluido */}
       <section className="relative overflow-hidden bg-niebla py-16 sm:py-24">
         <Nebulosa variante={0} />
         <div className={`${ENVOLTORIO} relative`}>
           <h2 className="flex max-w-3xl items-center gap-3 text-4xl font-extrabold sm:gap-4 sm:text-5xl">
             <Loseta icono="fiesta" i={3} />
-            <span>Y todo lo demás, en la misma cuota.</span>
+            <span>Y todo lo demás, incluido.</span>
           </h2>
           <p className="mt-4 max-w-2xl text-lg text-gris">Un solo equipo para todo, conectado. Lo que pasa en un frente se aprovecha en los demás el mismo día.</p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

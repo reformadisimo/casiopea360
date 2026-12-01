@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
       { source: "/blog/te-regalamos-tu-web-tu-guia-y-tu-plan", destination: "/estudio-gratuito", permanent: true },
       { source: "/blog/tu-web-tu-guia-y-tu-plan-gratis", destination: "/estudio-gratuito", permanent: true },
       { source: "/blog/cinco-proveedores-de-marketing-y-ningun-responsable", destination: "/blog/cuantos-proveedores-necesita-una-web-que-trae-clientes", permanent: true },
+      // Sin precio publicado (1-dic-2026): el artículo de la cuota se retira.
+      { source: "/blog/que-incluye-la-cuota-de-casiopea-360-y-cuanto-costaria-por-separado", destination: "/servicios", permanent: false },
       { source: "/blog/lo-que-de-verdad-cuesta-el-marketing-digital-reuniones-horas-y-tiempo", destination: "/blog/marketing-sin-reuniones-ni-llamadas-asi-te-quitamos-el-menor-tiempo", permanent: true },
     ];
   },

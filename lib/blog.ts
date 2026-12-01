@@ -1,5 +1,5 @@
 // Artículos del blog. Cada bloque es un párrafo, un subtítulo o una lista.
-export type Bloque = { caja: string; t?: string } | { h2: string } | { h3: string } | { p: string } | { ul: string[] } | { ol: string[] } | { viz: "ahorro" | "precio" | "catalogo" | "resumen" };
+export type Bloque = { caja: string; t?: string } | { h2: string } | { h3: string } | { p: string } | { ul: string[] } | { ol: string[] } | { viz: "catalogo" };
 
 export type Articulo = {
   slug: string;
@@ -24,82 +24,6 @@ export type Articulo = {
 };
 
 export const ARTICULOS: Articulo[] = [
-  {
-    slug: "que-incluye-la-cuota-de-casiopea-360-y-cuanto-costaria-por-separado",
-    relacionados: ["cuanto-cuesta-el-marketing-digital-por-separado", "por-que-contratar-casiopea-360-tiempo-para-tu-trabajo-y-un-solo-equipo", "si-tu-web-no-esta-a-tu-nombre-no-es-tuya"],
-    tituloSeo: "Qué incluye la cuota de 1.800 € de Casiopea 360",
-    video: "calculadora-facturas",
-    apoyo: { video: "papeles", alt: "Facturas y papeles acumulados en una mesa" },
-    titulo: "¿Qué incluye Casiopea 360 por 1.800 € al mes?",
-    descripcion: "Web, Google, anuncios, redes y gestión de contactos con un solo equipo y una sola cuota, sin permanencia. Qué incluye y cuánto costaría por separado.",
-    fecha: "2026-11-25",
-    lectura: "6 minutos",
-    categoria: "Precios",
-    claves: ["qué incluye una agencia de marketing digital", "cuánto cuesta una agencia de marketing digital todo incluido", "precio web SEO anuncios redes y CRM", "agencia de marketing digital cuota fija sin permanencia"],
-    respuesta:
-      "Casiopea 360 se encarga del marketing digital de tu empresa por 1.800 € al mes más IVA: tu web, aparecer en Google, la gestión de tus anuncios, tus redes y el seguimiento de tus contactos, con un solo equipo y sin permanencia. Contratar por separado SEO, anuncios, redes y diseño cuesta, a precios de mercado orientativos, entre 4.000 y 4.800 € al mes. Importante: el dinero que inviertas en anuncios no está incluido; lo pagas directamente a Google o Meta.",
-    cuerpo: [
-      { viz: "resumen" },
-      { h2: "Un equipo y una sola persona que te atiende" },
-      { p: "Imagina que quieres mejorar tu web, conseguir más contactos y publicar en redes. Si lo contratas por separado, hablas con una empresa para Google, otra para los anuncios, otra para las redes y otra para la web. Y cuando quieres cambiar algo, coordinas a todas." },
-      { p: "Con Casiopea 360 lo lleva un mismo equipo. Si preparas una campaña, mejoramos también la página a la que llegan los interesados. Si alguien pide información, organizamos ese contacto para que no se pierda." },
-      { caja: "Tienes una persona de referencia que conoce tu negocio y te explica qué estamos haciendo. No necesitas aprender las herramientas ni coordinar proveedores." },
-      { h2: "¿Cuánto costaría contratarlo por separado?" },
-      { p: "Son precios de mercado orientativos, sin IVA. No son presupuestos cerrados y pueden variar según la empresa, lo que necesites y el proveedor. Aquí los tienes servicio a servicio, con la suma y la cuenta del primer año." },
-      { viz: "ahorro" },
-      { caja: "Prueba la calculadora de arriba: marca solo lo que necesitas. Si eliges una sola cosa, puede salirte más barata por separado. Si necesitas web, Google, anuncios, redes y seguimiento de clientes, merece la pena comparar el conjunto. La comparación supone contratar todos esos servicios durante el año y no garantiza que cualquier empresa ahorre esa cantidad." },
-      { h2: "Todo lo que hacemos por tu empresa" },
-      { p: "Seis áreas. Despliega la que te interese para ver el detalle." },
-      { viz: "catalogo" },
-      { p: "No prometemos que Google o las herramientas de inteligencia artificial te mencionen: trabajamos para que te encuentren y te entiendan, y lo medimos contigo." },
-      { h2: "¿Qué ventajas tiene una sola cuota?" },
-      { ul: [
-        "Sabes lo que pagas por la gestión: 1.800 € al mes más IVA, la misma para empresas de cualquier tamaño.",
-        "No tienes permanencia ni penalización por irte.",
-        "No dependes de varios proveedores: una persona de referencia coordina el trabajo.",
-        "No pagas comisión sobre la publicidad: la inversión en anuncios la haces tú, directamente desde tus cuentas.",
-        "Tus cuentas de Google, Meta y redes están a tu nombre, y los contactos de tu negocio son tuyos.",
-      ] },
-      { p: "Las prioridades y el alcance del trabajo se dejan claros antes de empezar." },
-      { viz: "precio" },
-      { h2: "¿Qué se paga aparte?" },
-      { ul: [
-        "Anuncios: lo que decidas invertir en Google, Facebook o Instagram, que pagas directamente a las plataformas. La gestión sí está incluida.",
-        "Grabaciones profesionales: si quieres un equipo para tus vídeos, lo organizamos y se presupuesta aparte, sin comisión.",
-        "Publicaciones en medios de pago: si decides contratarlas, se aprueban antes contigo.",
-      ] },
-      { p: "No compramos nada de esto sin tu autorización." },
-      { h2: "¿Qué pasa si decides dejar Casiopea 360?" },
-      { ul: [
-        "Tus cuentas siguen siendo tuyas: se abren a nombre de tu empresa y nosotros trabajamos con los accesos que nos autorizas.",
-        "Mientras seas cliente, alojamos y mantenemos tu web. Si te vas, te entregamos una copia completa.",
-        "Conservas tus contactos. No hay permanencia ni penalización por cancelar.",
-      ] },
-      { h2: "¿Cómo puedes empezar?" },
-      { p: "Pide un estudio gratuito de tu presencia digital. Revisamos tu web y la información pública de tu empresa y te enseñamos propuestas de mejora, con ejemplos de cómo podríamos organizar tu presencia en internet, tus contenidos y el seguimiento de contactos." },
-      { p: "No necesitas darnos contraseñas ni accesos. Después decides tú si quieres trabajar con nosotros." },
-      { h2: "Lo que tienes que recordar" },
-      { ul: [
-        "Una sola cuota: 1.800 € al mes más IVA, sin permanencia.",
-        "Un solo equipo: web, Google, anuncios, redes y gestión de contactos, coordinados.",
-        "Tu empresa mantiene el control: cuentas y contactos son tuyos, y la inversión en anuncios va aparte.",
-      ] },
-      { caja: "Nota sobre los precios: la comparación usa importes orientativos de mercado, sin IVA. No es una oferta vinculante de otros proveedores ni una garantía de ahorro, y los resultados de marketing no se pueden garantizar." },
-    ],
-    faq: [
-      { p: "¿Me conviene si soy una empresa pequeña?", r: "Depende de lo que necesites. La cuota es la misma para cualquier tamaño, pero si solo necesitas un servicio, contratarlo por separado puede salir más barato. Casiopea 360 está pensado para quien necesita varias cosas a la vez." },
-      { p: "¿Quién paga los anuncios de Google y Meta?", r: "Tú, directamente a Google o Meta, desde tus propias cuentas. Nuestra cuota incluye preparar, gestionar y revisar los anuncios, no la inversión publicitaria." },
-      { p: "¿Hacéis una web nueva o solo mantenéis la que tengo?", r: "Podemos crear una web nueva o mejorar la que tienes. Conviene definir el alcance concreto antes de empezar." },
-      { p: "¿Tengo que contratar todos los servicios?", r: "La cuota reúne el conjunto de servicios, pero no tienes que usar todas las herramientas desde el primer día: se trabaja según las prioridades de tu empresa." },
-      { p: "¿Qué pasa si no estoy satisfecho?", r: "Puedes cancelar sin permanencia ni penalización. Conservas tus cuentas, tus contactos y una copia de la web." },
-      { p: "¿Cuándo empezaré a conseguir clientes?", r: "No podemos garantizar fechas ni resultados. Revisamos las acciones y sus datos contigo para ver qué funciona y qué hay que mejorar." },
-    ],
-    enlaces: [
-      { texto: "Mira lo que pagarías hoy por separado", href: "/servicios#ahorro" },
-      { texto: "Todos los servicios en una lista", href: "/todos-los-servicios" },
-      { texto: "Pide tu estudio gratuito", href: "/estudio-gratuito" },
-    ],
-  },
   {
     slug: "abrir-las-cuentas-de-tu-empresa-sin-atascarte",
     relacionados: ["ficha-de-google-que-es-y-como-sacarle-partido", "si-tu-web-no-esta-a-tu-nombre-no-es-tuya", "como-pedir-resenas-en-google-whatsapp-correo-y-tarjeta-con-qr"],
@@ -531,11 +455,11 @@ export const ARTICULOS: Articulo[] = [
       { p: "Con seis o diez proveedores, alguien tiene que coordinarlos: reuniones, llamadas, correos repetidos y el clásico «eso es cosa del otro»." },
       { p: "Ese alguien suele ser el director o el dueño de la empresa, y sus horas también cuestan dinero." },
       { p: "Además, nadie ve el conjunto: el de los anuncios no puede tocar la web y el de la web no mira los anuncios." },
-      { caja: "¿Quieres ver la cuenta con todo lo que lleva una sola cuota? Mira [lo que incluye la cuota de Casiopea 360 y lo que costaría por separado](/blog/que-incluye-la-cuota-de-casiopea-360-y-cuanto-costaria-por-separado)." },
+      { caja: "¿Quieres ver todo lo que lleva un solo equipo? Mira [lo que incluye Casiopea 360](/servicios#incluido)." },
       { h2: "Haz tu propia cuenta" },
       { p: "En nuestra calculadora puedes marcar lo que necesitas y ver, según el tamaño de tu empresa:" },
       { ul: ["Lo que te costaría por separado.", "Cuántos proveedores tendrías.", "Cuántas facturas al mes."] },
-      { p: "Con Casiopea 360, todo eso va dentro de una sola cuota fija, la misma para cualquier tamaño de empresa." },
+      { p: "Con Casiopea 360, todo eso va dentro de un solo precio, calculado para cada proyecto." },
     ],
     enlaces: [
       { texto: "Calcula lo que te costaría por separado", href: "/servicios#costes" },
@@ -1092,13 +1016,13 @@ export const ARTICULOS: Articulo[] = [
     video: "selfie-equipo",
     apoyo: { video: "hombre-sonriendo", alt: "Un profesional sonríe en una oficina luminosa" },
     titulo: "Por qué contratar Casiopea 360: tu tiempo para tu trabajo y un solo contacto",
-    descripcion: "Seis razones para contratar Casiopea 360: no pierdes tiempo, un solo contacto, web en días, todos tus datos al momento, cuentas tuyas y una cuota fija.",
+    descripcion: "Seis razones para contratar Casiopea 360: no pierdes tiempo, un solo contacto, web en días, todos tus datos al momento, cuentas tuyas y un precio a tu medida.",
     fecha: "2026-10-28",
     lectura: "6 minutos",
     categoria: "Cómo trabajamos",
-    claves: ["por qué contratar una agencia de marketing", "agencia de marketing digital todo en uno", "marketing digital para pymes", "cuota fija marketing digital", "Casiopea 360"],
+    claves: ["por qué contratar una agencia de marketing", "agencia de marketing digital todo en uno", "marketing digital para pymes", "precio a medida marketing digital", "Casiopea 360"],
     respuesta:
-      "Casiopea 360 se ocupa de tu marketing digital completo (web, Google, anuncios, redes, CRM e IA) con un solo contacto, sin reuniones innecesarias y por una cuota fija. No prometemos cifras de resultados: medimos cada euro y cada contacto, y te lo enseñamos al momento.",
+      "Casiopea 360 se ocupa de tu marketing digital completo (web, Google, anuncios, redes, CRM e IA) con un solo contacto, sin reuniones innecesarias y con un precio a medida de tu proyecto. No prometemos cifras de resultados: medimos cada euro y cada contacto, y te lo enseñamos al momento.",
     cuerpo: [
       { h2: "El problema: el marketing te lleva muchísimo tiempo" },
       { p: "Casi todos los empresarios con los que hablamos dicen lo mismo: «esto me lleva muchísimo tiempo»." },
@@ -1123,8 +1047,8 @@ export const ARTICULOS: Articulo[] = [
       { h2: "Razón 5: todo es tuyo" },
       { p: "Tu dominio, tu cuenta de anuncios, tu ficha de Google y tus contactos están a tu nombre. Tú decides quién entra y puedes quitarnos el acceso cuando quieras." },
       { p: "Y no te pedimos tu facturación: solo [dos números aproximados](/blog/dos-numeros-para-mejorar-tus-anuncios-sin-pedirte-la-facturacion) para ajustar tus anuncios." },
-      { h2: "Razón 6: una cuota fija y un precio razonable" },
-      { p: "Una cuota fija, sin comisiones sobre lo que inviertes en anuncios, con landings, pruebas A/B, ficha de Google y mucho más dentro." },
+      { h2: "Razón 6: un precio a tu medida y razonable" },
+      { p: "Un precio calculado para tu proyecto, sin comisiones sobre lo que inviertes en anuncios, con landings, pruebas A/B, ficha de Google y mucho más dentro." },
       { p: "Contratarlo todo por separado suele costar bastante más: lo hemos calculado por tamaño de empresa y puedes verlo en nuestra [tabla de costes](/servicios#costes)." },
       { h2: "Qué esperar en cuanto a resultados" },
       { p: "Seremos claros: nadie puede prometer cuántos clientes traerá el marketing. Lo que sí hacemos:" },
@@ -1135,10 +1059,10 @@ export const ARTICULOS: Articulo[] = [
       { p: "Si decides seguir, empezamos. Si no, te quedas con tu guía en PDF." },
     ],
     faq: [
-      { p: "¿Por qué contratar Casiopea 360 y no varios proveedores?", r: "Con varios proveedores acabas coordinando reuniones, llamadas y correos cruzados, y quedas más dedicado al marketing que a tu trabajo. Con Casiopea 360 tienes un solo contacto y una sola cuota." },
+      { p: "¿Por qué contratar Casiopea 360 y no varios proveedores?", r: "Con varios proveedores acabas coordinando reuniones, llamadas y correos cruzados, y quedas más dedicado al marketing que a tu trabajo. Con Casiopea 360 tienes un solo contacto y una sola factura." },
       { p: "¿Qué tiempo me va a llevar trabajar con vosotros?", r: "Al principio hace falta algo de esfuerzo por tu parte (accesos, datos y fotos). Después, el contacto es por correo y WhatsApp, breve y rápido, y puedes dedicarte casi todo el tiempo a tu trabajo." },
       { p: "¿Prometéis resultados?", r: "No. Nadie puede garantizar cuántos clientes traerá el marketing. Medimos cada euro y cada contacto, probamos versiones y te lo contamos con datos al momento." },
-      { p: "¿Cuánto cuesta?", r: "Una cuota fija, sin comisiones sobre tu inversión en anuncios. El estudio gratuito te dice cuánto sería en tu caso y cuánto costaría contratar lo mismo por separado." },
+      { p: "¿Cuánto cuesta?", r: "Depende de tu proyecto, y sin comisiones sobre tu inversión en anuncios. El estudio gratuito te dice cuánto sería en tu caso y cuánto costaría contratar lo mismo por separado." },
     ],
     enlaces: [
       { texto: "Cómo trabajamos", href: "/como-trabajamos" },
