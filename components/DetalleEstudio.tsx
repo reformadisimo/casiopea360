@@ -12,7 +12,7 @@ const BLOQUES: { t: string; p: string[] }[] = [
   { t: "Cómo podría quedar tu web", p: ["Tu web rediseñada de muestra, también en móvil", "Mapa de páginas y contenidos", "Asistente con IA de muestra", "Calculadora o configurador, según tu caso", "Imagen y logo, según tu caso", "Plan para cambiar la web cuidando lo ganado en Google"] },
   { t: "Tus anuncios y contactos", p: ["Tus anuncios actuales y borradores de los nuevos", "Gasto y coste por contacto, si aportas datos suficientes", "Propuesta de WhatsApp con respuestas automáticas", "CRM de muestra o conexión del tuyo, y panel de ejemplo", "Recorrido hasta la firma y seguimiento de correos"] },
   { t: "Tu plan", p: ["Calendario de contenidos de tres meses", "Plan de 30 días, con prioridades y costes", "Plazos orientativos para cada actuación", "Comparativa y ahorro con costes y servicios comparables"] },
-  { t: "Cómo trabajaríamos", p: ["Qué recibirías cada día, semana y mes", "Cómo pedirías cambios por WhatsApp", "Accesos al contratar, siempre a tu nombre"] },
+  { t: "Cómo trabajaríamos", p: ["Qué recibirías cada día, semana y mes", "Cómo pedirías cambios, por correo", "Accesos al contratar, siempre a tu nombre"] },
 ];
 
 export default function DetalleEstudio({ alAbrir }: { alAbrir?: () => void }) {

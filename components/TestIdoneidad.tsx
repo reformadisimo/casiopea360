@@ -322,11 +322,6 @@ export default function TestIdoneidad({ entregas = false, landing }: { entregas?
     }
     paso("envio", "datos", "error");
     setFase("fin");
-    if (CONTACTO.whatsapp) {
-      apuntarContacto("contacto_wa");
-      window.open(`https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(texto.slice(0, 1800))}`, "_blank", "noopener");
-      return setEnvio("enviado");
-    }
     if (CONTACTO.correo) {
       window.location.href = `mailto:${CONTACTO.correo}?subject=${encodeURIComponent("Test de idoneidad")}&body=${encodeURIComponent(texto.slice(0, 1800))}`;
       return setEnvio("enviado");

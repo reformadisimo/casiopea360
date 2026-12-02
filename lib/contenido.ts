@@ -2,12 +2,8 @@
 
 // Canales de contacto de Casiopea 360. Correo activo desde el 28 oct 2026 (Google Workspace).
 export const CONTACTO = {
-  whatsapp: "34690922934", // 690 922 934 (eSIM de Movistar, WhatsApp Business), 24 nov 2026
   correo: "hola@casiopea360.es",
 };
-
-// Enlace de WhatsApp con el primer mensaje ya escrito: quien pulsa solo tiene que enviar.
-export const WA_ENLACE = `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent("Hola, quiero mi estudio gratuito. Mi web es: ")}`;
 
 export type Frente = {
   id: string;
@@ -661,7 +657,7 @@ export const ESTUDIO_BLOQUES: BloqueEstudio[] = [
     color: "#0f766e",
     items: [
       { t: "Qué recibirías cada día, cada semana y cada mes" },
-      { t: "Cómo pides un cambio: tan fácil como un WhatsApp" },
+      { t: "Cómo pides un cambio: tan fácil como un correo" },
       { t: "Los accesos que hacen falta, siempre a tu nombre, y las preguntas que te haríamos" },
     ],
   },

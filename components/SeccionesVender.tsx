@@ -148,12 +148,12 @@ export function SeccionPruebasAB() {
   );
 }
 
-/** "Rápida, eficaz y robándote el menor tiempo posible": sin reuniones ni llamadas, por correo y WhatsApp. Valor de Casiopea. */
+/** "Rápida, eficaz y robándote el menor tiempo posible": sin reuniones ni llamadas, por correo. Valor de Casiopea. */
 export function SeccionTiempo() {
   const pasos: [string, string, string][] = [
     ["mano", "Al principio, un poco de esfuerzo", "Tu parte: accesos, datos y fotos. Nosotros nos volcamos para arrancar cuanto antes."],
     ["cohete", "Después, velocidad de crucero", "Tú, casi todo el tiempo a tu trabajo. Cada vez te robamos menos."],
-    ["chat", "Sin reuniones ni llamadas", "Solo si son imprescindibles, y casi nunca lo son. Correo y WhatsApp, breve y rápido."],
+    ["chat", "Sin reuniones ni llamadas", "Solo si son imprescindibles, y casi nunca lo son. Por correo, breve y rápido."],
   ];
   return (
     <section className="relative overflow-hidden bg-noche py-14 text-white sm:py-20" aria-labelledby="tiempo">
@@ -226,7 +226,7 @@ export function SeccionAtascos() {
 /** "¿Por qué contratarnos?": el mensaje central de Casiopea. Sin promesas de cifras, sin precios publicados. */
 export function SeccionPorQueContratarnos() {
   const razones: [string, string, string][] = [
-    ["reloj", "Tu tiempo vuelve a tu trabajo", "Sin reuniones ni llamadas innecesarias. Correo y WhatsApp, breve y rápido."],
+    ["reloj", "Tu tiempo vuelve a tu trabajo", "Sin reuniones ni llamadas innecesarias. Por correo, breve y rápido."],
     ["sonrisa", "Un solo contacto para todo", "Web, Google, anuncios, redes, CRM e IA. Tu encargado de proyecto lo coordina y es el único que te escribe."],
     ["rayo", "Rápido", "Tu web en unos días, no en meses. Las mejoras, en horas o pocos días, sin presupuestos nuevos."],
     ["grafica", "Todos tus datos, al momento", "Un panel que se entiende a la primera y un CRM que dice de dónde viene cada cliente."],
@@ -398,7 +398,7 @@ export function SeccionEncargado() {
               ))}
             </ul>
             </AlEntrar>
-            <p className="mt-4 text-white/85">Web, Google, anuncios, redes y CRM: te lo cuenta todo la misma persona, por correo o WhatsApp.</p>
+            <p className="mt-4 text-white/85">Web, Google, anuncios, redes y CRM: te lo cuenta todo la misma persona, por correo.</p>
           </div>
         </div>
       </div>
