@@ -423,18 +423,30 @@ export function SeccionTrabajos({ titulo = true }: { titulo?: boolean }) {
           </article>
         ))}
       </div>
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[2rem] border border-linea bg-white px-7 py-5 sm:px-9">
-        <div>
-          <p className="text-sm font-bold text-noche-3">Web en construcción</p>
-          <p className="mt-1 text-lg text-gris"><b className="text-tinta">Yukisaki Japan</b> · Viajes a Japón</p>
+      <a
+        href="https://www.yukisaki.com/"
+        aria-label="Ver la portada de Yukisaki Japan"
+        className="group mt-6 grid overflow-hidden rounded-[2rem] bg-noche text-white focus-visible:ring-4 focus-visible:ring-noche-3 focus-visible:ring-offset-4 md:grid-cols-[minmax(0,2.1fr)_minmax(15rem,1fr)]"
+      >
+        <div className="overflow-hidden">
+          <Image
+            src="/trabajos/portada-yukisaki.webp"
+            alt="Portada de Yukisaki con el monte Fuji y la pagoda Chureito"
+            width={1440}
+            height={650}
+            sizes="(min-width: 1152px) 750px, (min-width: 768px) 67vw, 100vw"
+            className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.025]"
+          />
         </div>
-        <a
-          href="https://www.yukisaki.com/"
-          className="inline-flex min-h-11 w-fit items-center rounded-full border-2 border-noche px-5 py-2.5 font-bold text-noche hover:bg-noche hover:text-white"
-        >
-          Ver la portada de Yukisaki Japan
-        </a>
-      </div>
+        <div className="flex flex-col items-start justify-center p-7 sm:p-9">
+          <p className="text-sm font-bold text-estrella">Web en construcción</p>
+          <p className="mt-2 text-3xl font-extrabold leading-tight sm:text-4xl">Yukisaki Japan</p>
+          <p className="mt-2 text-lg text-white/85">Viajes a Japón</p>
+          <span className="mt-6 inline-flex min-h-11 items-center rounded-full bg-estrella px-5 py-2.5 font-bold text-tinta group-hover:bg-estrella-2">
+            Ver la portada
+          </span>
+        </div>
+      </a>
       <p className="mt-6 text-gris">Más proyectos en construcción. Los enseñamos en cuanto sus dueños nos den permiso.</p>
     </section>
   );
