@@ -423,6 +423,18 @@ export function SeccionTrabajos({ titulo = true }: { titulo?: boolean }) {
           </article>
         ))}
       </div>
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[2rem] border border-linea bg-white px-7 py-5 sm:px-9">
+        <div>
+          <p className="text-sm font-bold text-noche-3">Web en construcción</p>
+          <p className="mt-1 text-lg text-gris"><b className="text-tinta">Yukisaki Japan</b> · Viajes a Japón</p>
+        </div>
+        <a
+          href="https://www.yukisaki.com/"
+          className="inline-flex min-h-11 w-fit items-center rounded-full border-2 border-noche px-5 py-2.5 font-bold text-noche hover:bg-noche hover:text-white"
+        >
+          Ver la portada de Yukisaki Japan
+        </a>
+      </div>
       <p className="mt-6 text-gris">Más proyectos en construcción. Los enseñamos en cuanto sus dueños nos den permiso.</p>
     </section>
   );
